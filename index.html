@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>নয়েস ক্লিনার · Noise Cleaner</title>
+  <meta name="description" content="ব্রাউজারেই অডিওর পেছনের শব্দ কমান। Remove background noise from audio, right in your browser.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎧</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>নয়েস ক্লিনার <span class="en">Noise Cleaner</span></h1>
+      <p class="sub">অডিওর পেছনের শব্দ কমান। সব কাজ আপনার ব্রাউজারেই হয়, ফাইল কোথাও আপলোড হয় না।<br>
+        <span class="en">Remove background noise. Everything runs in your browser; nothing is uploaded.</span></p>
+    </header>
+
+    <section class="card">
+      <h2>১. অডিও দিন <span class="en">Add audio</span></h2>
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept="audio/*,video/*,.mp3,.wav,.m4a,.aac,.ogg,.opus,.webm,.flac,.mp4">
+        <span class="drop-main">ফাইল বেছে নিন বা এখানে টেনে আনুন</span>
+        <span class="en">Choose a file or drop it here (MP3, WAV, M4A, OGG, WEBM, MP4…)</span>
+      </label>
+      <div class="or">অথবা <span class="en">or</span></div>
+      <div class="rec-row">
+        <button id="recBtn" class="btn rec" type="button">● রেকর্ড শুরু <span class="en">Record</span></button>
+        <span id="recTime" class="rec-time" aria-live="polite"></span>
+      </div>
+      <p id="inputInfo" class="info" aria-live="polite"></p>
+    </section>
+
+    <section class="card">
+      <h2>২. সেটিংস <span class="en">Settings</span></h2>
+      <label class="field">
+        <span>পদ্ধতি <span class="en">Engine</span></span>
+        <select id="engine">
+          <option value="rnnoise">AI (RNNoise) — কথা, মিটিং, ভিডিওর ভয়েসের জন্য সেরা</option>
+          <option value="spectral">স্পেকট্রাল গেট — একটানা হিস/ফ্যানের শব্দ, গান</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>কতটা কমাবে <span class="en">Strength</span>: <b id="strengthVal">100%</b></span>
+        <input type="range" id="strength" min="0" max="100" value="100">
+      </label>
+      <label class="check">
+        <input type="checkbox" id="normalize" checked>
+        <span>আওয়াজ সমান করে বাড়াও <span class="en">Normalize volume</span></span>
+      </label>
+      <button id="processBtn" class="btn primary" type="button" disabled>নয়েস কমাও <span class="en">Clean audio</span></button>
+      <div class="progress" hidden id="progressWrap"><div id="progressBar"></div></div>
+      <p id="status" class="info" aria-live="polite"></p>
+    </section>
+
+    <section class="card" id="results" hidden>
+      <h2>৩. শুনে দেখুন <span class="en">Compare</span></h2>
+      <div class="player">
+        <div class="label">আগে <span class="en">Before</span></div>
+        <audio id="before" controls preload="metadata"></audio>
+      </div>
+      <div class="player">
+        <div class="label">পরে <span class="en">After</span></div>
+        <audio id="after" controls preload="metadata"></audio>
+      </div>
+      <a id="download" class="btn primary" download>⬇ WAV ডাউনলোড <span class="en">Download WAV</span></a>
+    </section>
+
+    <footer>
+      <p>RNNoise (Xiph.org) · <a href="https://github.com/shiguredo/rnnoise-wasm">rnnoise-wasm</a> (Apache-2.0)</p>
+    </footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
