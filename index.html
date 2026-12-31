@@ -22,8 +22,8 @@
       <h2>১. অডিও দিন <span class="en">Add audio</span></h2>
       <label class="drop" id="drop">
         <input type="file" id="file" accept="audio/*,video/*,.mp3,.wav,.m4a,.aac,.ogg,.opus,.webm,.flac,.mp4">
-        <span class="drop-main">ফাইল বেছে নিন বা এখানে টেনে আনুন</span>
-        <span class="en">Choose a file or drop it here (MP3, WAV, M4A, OGG, WEBM, MP4…)</span>
+        <span class="drop-main">অডিও বা ভিডিও ফাইল বেছে নিন, বা এখানে টেনে আনুন</span>
+        <span class="en">Choose a file or drop it here: audio (MP3, WAV, M4A…) or video (MP4, MOV, MKV, WEBM…)</span>
       </label>
       <div class="or">অথবা <span class="en">or</span></div>
       <div class="rec-row">
@@ -60,16 +60,19 @@
       <div class="player">
         <div class="label">আগে <span class="en">Before</span></div>
         <audio id="before" controls preload="metadata"></audio>
+        <video id="beforeVideo" controls playsinline preload="metadata" hidden></video>
       </div>
       <div class="player">
         <div class="label">পরে <span class="en">After</span></div>
         <audio id="after" controls preload="metadata"></audio>
+        <video id="afterVideo" controls playsinline preload="metadata" hidden></video>
       </div>
       <a id="download" class="btn primary" download>⬇ WAV ডাউনলোড <span class="en">Download WAV</span></a>
+      <a id="downloadWav" class="btn secondary" download hidden>⬇ শুধু অডিও (WAV) <span class="en">Audio only</span></a>
     </section>
 
     <footer>
-      <p>RNNoise (Xiph.org) · <a href="https://github.com/shiguredo/rnnoise-wasm">rnnoise-wasm</a> (Apache-2.0)</p>
+      <p>RNNoise (Xiph.org) · <a href="https://github.com/shiguredo/rnnoise-wasm">rnnoise-wasm</a> (Apache-2.0) · <a href="https://github.com/ffmpegwasm/ffmpeg.wasm">ffmpeg.wasm</a> (MIT)</p>
     </footer>
   </main>
   <script type="module" src="app.js"></script>

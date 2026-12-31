@@ -55,6 +55,8 @@ input[type=range] { accent-color: var(--accent); height: 28px; }
 .progress div { height: 100%; width: 0; background: var(--accent); transition: width 0.15s; }
 .player { margin-bottom: 12px; }
 .player .label { font-weight: 600; margin-bottom: 4px; }
-audio { width: 100%; }
+audio, video { width: 100%; }
+video { max-height: 60vh; background: #000; border-radius: 10px; }
+.btn.secondary { width: 100%; margin-top: 8px; }
 footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 24px; }
 footer a { color: inherit; }
